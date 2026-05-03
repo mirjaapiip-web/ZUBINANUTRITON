@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZubinaNutrition Admin | Kelola Artikel</title>
+  <meta name="description" content="Halaman admin ZubinaNutrition untuk mengelola artikel gizi secara real-time.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#6366f1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="admin">
+
+  <a class="skip-link" href="#admin-main">Lewati navigasi</a>
+
+  <!-- Admin Login Overlay -->
+  <div id="adminLoginOverlay" class="login-overlay" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="login-card glass-panel">
+      <div class="login-brand-wrap">
+        <span class="brand-mark" aria-hidden="true"></span>
+      </div>
+      <h2 id="loginTitle">ZubinaNutrition Admin</h2>
+      <p>Masukkan kata sandi untuk melanjutkan</p>
+      <form id="adminLoginForm" novalidate>
+        <label class="field-control">
+          <span>Kata Sandi</span>
+          <input type="password" id="adminPasswordInput" placeholder="Kata sandi admin" autocomplete="current-password" required>
+        </label>
+        <p class="login-error" id="loginError" hidden aria-live="polite">Kata sandi salah. Coba lagi.</p>
+        <button type="submit" class="button primary" style="width: 100%; margin-top: 16px;">Masuk</button>
+      </form>
+      <a href="./index.html" class="login-back-link">← Kembali ke beranda</a>
+    </div>
+  </div>
+
+  <header class="site-nav" role="banner">
+    <div class="nav-inner">
+      <a class="brand" href="./index.html" aria-label="ZubinaNutrition — Beranda">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span data-i18n="brand">ZubinaNutrition</span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
+        <a href="./index.html" data-i18n="navHome">Beranda</a>
+        <a href="./index.html#articles" data-i18n="navArticles">Artikel</a>
+        <a href="./index.html#bmi" data-i18n="navBmi">Kalkulator BMI</a>
+      </nav>
+      <div class="nav-actions">
+        <label class="select-wrap compact-select">
+          <span class="sr-only" data-i18n="langLabel">Bahasa</span>
+          <select id="languageSelect" aria-label="Pilih bahasa"></select>
+        </label>
+        <button class="icon-button" id="themeToggle" type="button" aria-label="Ganti mode warna">
+          <span class="theme-toggle-graphic" aria-hidden="true"></span>
+        </button>
+        <button class="icon-button nav-menu-button" id="menuToggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="navLinks">
+          <span class="hamburger-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-shell" id="admin-main">
+    <section class="admin-hero glass-panel reveal" aria-labelledby="adminPageTitle">
+      <div>
+        <p class="eyebrow" data-i18n="adminEyebrow">Ruang editor</p>
+        <h1 id="adminPageTitle" data-i18n="adminTitle">Dashboard artikel gizi</h1>
+        <p data-i18n="adminSubtitle">Kelola konten yang tampil di halaman pengguna secara real-time.</p>
+      </div>
+      <div class="admin-metrics" aria-label="Dashboard metrik">
+        <div>
+          <strong id="adminTotalArticles">—</strong>
+          <span data-i18n="adminMetricTotal">Total artikel</span>
+        </div>
+        <div>
+          <strong id="adminCategoryCount">—</strong>
+          <span data-i18n="adminMetricCategories">Kategori aktif</span>
+        </div>
+        <div>
+          <strong id="adminDatabaseState">—</strong>
+          <span data-i18n="adminMetricStatus">Status Supabase</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="admin-grid">
+      <form class="admin-form glass-panel reveal" id="articleForm" novalidate aria-labelledby="articleFormTitle">
+        <h2 id="articleFormTitle">Tambah artikel</h2>
+        <input id="articleId" type="hidden">
+
+        <label class="field-control">
+          <span data-i18n="adminTitleLabel">Judul</span>
+          <input id="articleTitleInput" name="title" type="text" autocomplete="off" placeholder="Tulis judul artikel" data-i18n-placeholder="adminTitlePlaceholder">
+        </label>
+
+        <label class="field-control">
+          <span data-i18n="adminContentLabel">Konten</span>
+          <textarea id="articleContentInput" name="content" rows="6" placeholder="Tulis ringkasan bernutrisi" data-i18n-placeholder="adminContentPlaceholder"></textarea>
+        </label>
+
+        <label class="field-control">
+          <span data-i18n="adminImageLabel">URL gambar</span>
+          <input id="articleImageInput" name="image" type="text" inputmode="url" placeholder="https://contoh.com/gambar.jpg" data-i18n-placeholder="adminImagePlaceholder">
+        </label>
+
+        <label class="field-control">
+          <span data-i18n="adminCategoryLabel">Kategori</span>
+          <div class="select-wrap">
+            <select id="articleCategoryInput" name="category"></select>
+          </div>
+        </label>
+
+        <div class="form-actions">
+          <button class="button primary" id="articleSubmitButton" type="submit">Terbitkan</button>
+          <button class="button quiet" id="cancelEditButton" type="button" hidden data-i18n="adminCancel">Batal edit</button>
+        </div>
+      </form>
+
+      <aside class="preview-panel glass-panel reveal" aria-label="Pratinjau artikel">
+        <p class="eyebrow" data-i18n="adminPreviewTitle">Pratinjau</p>
+        <div class="preview-image-wrap">
+          <img id="previewImage" alt="">
+        </div>
+        <span class="category-badge" id="previewCategory"></span>
+        <h3 id="previewTitle">Judul artikel</h3>
+        <p id="previewContent">Ringkasan artikel akan muncul di sini.</p>
+      </aside>
+    </section>
+
+    <section class="admin-list-section glass-panel reveal" aria-labelledby="adminListHeading">
+      <div class="list-heading">
+        <div>
+          <h2 id="adminListHeading" data-i18n="adminListTitle">Daftar artikel</h2>
+          <p data-i18n="adminListSubtitle">Perubahan tersimpan langsung ke Supabase.</p>
+        </div>
+        <div class="connection-pill" id="adminListStatus" aria-live="polite" role="status"></div>
+      </div>
+      <div class="admin-article-list" id="adminArticlesList" aria-live="polite"></div>
+      <div class="empty-state" id="adminEmptyList" hidden role="status">
+        <p data-i18n="adminEmptyList">Belum ada artikel.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

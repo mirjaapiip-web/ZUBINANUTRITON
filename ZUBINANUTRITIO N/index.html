@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZubinaNutrition | Portal Gizi Modern</title>
+  <meta name="description" content="ZubinaNutrition adalah portal gizi modern dengan artikel nutrisi terkurasi, kalkulator BMI real-time, dan konten kesehatan yang mudah dipahami untuk hidup lebih baik.">
+  <meta name="author" content="ZubinaNutrition">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ZubinaNutrition | Portal Gizi Modern">
+  <meta property="og:description" content="Ruang digital untuk memilih makanan, memahami tubuh, dan membangun kebiasaan sehat dengan data yang rapi.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=1200&q=85">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#6366f1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="home">
+
+  <a class="skip-link" href="#main-content">Lewati navigasi</a>
+
+  <header class="site-nav" role="banner">
+    <div class="nav-inner">
+      <a class="brand" href="./index.html" aria-label="ZubinaNutrition — Halaman Utama">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span data-i18n="brand">ZubinaNutrition</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
+        <a href="#home" data-i18n="navHome">Beranda</a>
+        <a href="#articles" data-i18n="navArticles">Artikel</a>
+        <a href="#bmi" data-i18n="navBmi">Kalkulator BMI</a>
+        <a href="./admin.html" data-i18n="navAdmin">Admin</a>
+      </nav>
+
+      <div class="nav-actions">
+        <label class="select-wrap compact-select">
+          <span class="sr-only" data-i18n="langLabel">Bahasa</span>
+          <select id="languageSelect" aria-label="Pilih bahasa"></select>
+        </label>
+        <button class="icon-button" id="themeToggle" type="button" aria-label="Ganti mode warna">
+          <span class="theme-toggle-graphic" aria-hidden="true"></span>
+        </button>
+        <button class="icon-button nav-menu-button" id="menuToggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="navLinks">
+          <span class="hamburger-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="home" aria-labelledby="heroHeading">
+      <div class="hero-content reveal">
+        <p class="eyebrow" data-i18n="heroKicker">Portal gizi modern</p>
+        <h1 id="heroHeading" data-i18n="heroTitle">Gizi Cerdas untuk Hidup Lebih Baik</h1>
+        <p class="hero-subtitle" data-i18n="heroSubtitle">Ruang digital untuk memilih makanan, memahami tubuh, dan membangun kebiasaan sehat dengan data yang rapi.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#articles" data-i18n="ctaExplore">Jelajahi Artikel</a>
+          <a class="button secondary" href="#bmi" data-i18n="ctaBmi">Hitung BMI</a>
+        </div>
+        <div class="metric-strip" aria-label="Sorotan portal">
+          <div>
+            <strong data-i18n="heroStatArticlesValue">Real-time</strong>
+            <span data-i18n="heroStatArticles">Artikel kurasi</span>
+          </div>
+          <div>
+            <strong data-i18n="heroStatMinutesValue">5-7</strong>
+            <span data-i18n="heroStatMinutes">Menit baca</span>
+          </div>
+          <div>
+            <strong data-i18n="heroStatFocusValue">Harian</strong>
+            <span data-i18n="heroStatFocus">Fokus sehat</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="articles" aria-labelledby="articlesHeading">
+      <div class="section-heading reveal">
+        <p class="eyebrow" data-i18n="articleKicker">Pustaka nutrisi</p>
+        <h2 id="articlesHeading" data-i18n="articleTitle">Artikel terbaru</h2>
+        <p data-i18n="articleIntro">Konten singkat, visual, dan mudah dipindai untuk pilihan makan yang lebih sadar.</p>
+      </div>
+
+      <div class="toolbar glass-panel reveal" role="search">
+        <label class="field-control">
+          <span data-i18n="searchLabel">Pencarian</span>
+          <input id="searchInput" type="search" autocomplete="off" placeholder="Cari berdasarkan judul" data-i18n-placeholder="searchPlaceholder">
+        </label>
+        <label class="field-control">
+          <span data-i18n="filterLabel">Kategori</span>
+          <div class="select-wrap">
+            <select id="categoryFilter"></select>
+          </div>
+        </label>
+        <div class="connection-pill" id="articleStatus" aria-live="polite" role="status"></div>
+      </div>
+
+      <div class="article-grid" id="articlesGrid" aria-live="polite"></div>
+      <div class="empty-state glass-panel" id="articlesEmpty" hidden role="status">
+        <p data-i18n="emptyArticles">Belum ada artikel yang cocok.</p>
+      </div>
+    </section>
+
+    <section class="content-section bmi-section" id="bmi" aria-labelledby="bmiHeading">
+      <div class="section-heading reveal">
+        <p class="eyebrow" data-i18n="bmiKicker">Kalkulator BMI</p>
+        <h2 id="bmiHeading" data-i18n="bmiTitle">Cek indeks massa tubuh</h2>
+        <p data-i18n="bmiIntro">Masukkan data tubuh untuk melihat kategori dan saran kesehatan yang relevan.</p>
+      </div>
+
+      <div class="bmi-layout">
+        <form class="bmi-card glass-panel reveal" id="bmiForm" novalidate aria-label="Formulir kalkulator BMI">
+          <label class="field-control">
+            <span data-i18n="bmiAge">Usia</span>
+            <span class="input-with-unit">
+              <input id="ageInput" type="number" min="2" max="120" step="1" inputmode="numeric" placeholder="Contoh: 25" data-i18n-placeholder="bmiAgePlaceholder">
+              <span data-i18n="bmiUnitYears">tahun</span>
+            </span>
+          </label>
+          <label class="field-control">
+            <span data-i18n="bmiHeight">Tinggi badan</span>
+            <span class="input-with-unit">
+              <input id="heightInput" type="number" min="80" max="240" step="0.1" inputmode="decimal" placeholder="Contoh: 170" data-i18n-placeholder="bmiHeightPlaceholder">
+              <span data-i18n="bmiUnitCm">cm</span>
+            </span>
+          </label>
+          <label class="field-control">
+            <span data-i18n="bmiWeight">Berat badan</span>
+            <span class="input-with-unit">
+              <input id="weightInput" type="number" min="20" max="260" step="0.1" inputmode="decimal" placeholder="Contoh: 65" data-i18n-placeholder="bmiWeightPlaceholder">
+              <span data-i18n="bmiUnitKg">kg</span>
+            </span>
+          </label>
+          <div class="form-actions">
+            <button class="button primary" type="submit" id="bmiSubmitBtn" data-i18n="bmiCalculate">Hitung BMI</button>
+            <button class="button quiet" id="bmiReset" type="button" data-i18n="bmiReset">Reset</button>
+          </div>
+        </form>
+
+        <article class="bmi-result glass-panel reveal" id="bmiResultPanel" aria-labelledby="bmiResultLabel">
+          <div class="result-topline">
+            <span id="bmiResultLabel" data-i18n="bmiResultLabel">Hasil BMI</span>
+            <span class="result-indicator" id="bmiIndicator" aria-hidden="true"></span>
+          </div>
+          <strong id="bmiValue" aria-live="polite">--</strong>
+          <p id="bmiCategory">Menunggu data</p>
+          <div class="bmi-meter" aria-hidden="true">
+            <span id="bmiMeterFill"></span>
+          </div>
+          <div class="scale-labels" aria-hidden="true">
+            <span data-i18n="bmiScaleLow">Kurang</span>
+            <span data-i18n="bmiScaleNormal">Normal</span>
+            <span data-i18n="bmiScaleHigh">Tinggi</span>
+          </div>
+          <p class="tip-box" id="bmiTip">Hasil dan tips akan tampil di sini.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <p data-i18n="footerText">Dibuat untuk keputusan makan yang lebih tenang dan sadar.</p>
+    <a href="./admin.html" data-i18n="footerAdmin">Masuk Admin</a>
+  </footer>
+
+  <!-- Article Read Modal -->
+  <div class="article-modal" id="articleModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-panel glass-panel">
+      <button class="modal-close icon-button" id="modalClose" type="button" aria-label="Tutup artikel">
+        <span aria-hidden="true">✕</span>
+      </button>
+      <div class="modal-image-wrap">
+        <img id="modalImage" alt="" loading="lazy">
+      </div>
+      <div class="modal-body">
+        <span class="category-badge" id="modalCategory"></span>
+        <h2 id="modalTitle"></h2>
+        <p id="modalContent"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll to top -->
+  <button class="scroll-top-btn" id="scrollTopBtn" type="button" aria-label="Kembali ke atas" hidden>↑</button>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
